@@ -1,0 +1,26 @@
+image: registry.gitlab.com/pages/hugo:latest
+
+stages:
+  - build
+  - deploy
+
+before_script:
+  - apt-get update && apt-get install -y curl
+  - curl -s https://raw.githubusercontent.com/gohugoio/hugo/master/docs/content/en/hugo/getting-started/installing.md | bash
+
+build_site:
+  stage: build
+  script:
+    - hugo -D
+  artifacts:
+    paths:
+      - public
+    expire_in: 1 week
+
+pages:
+  stage: deploy
+  script:
+    - mv public .public
+  artifacts:
+    paths:
+      - .public

@@ -11,7 +11,7 @@ Healthcare costs are largely dependent on personnel, equipment and consumables c
 
 It is hypothesised that the continuous counterfeiting of currencies by central banks under the guise of `quantitative easing` reduces the purchasing power of currencies worldwide. Alas, commodities production and extraction are dependent on time and energy - resulting in the need of more units of currencies to buy the needed raw materials and energy to make medical goods.
 
-However, gold and Bitcoin cannot be counterfeited by central banks with current technologies. Both are able to store values over time and can be used as a means of measuring the real worth of healthcare spendings over time.
+However, gold and Bitcoin cannot be counterfeited by central banks with current technologies. Both are able to store values over time and can be used as a means of measuring the real worth of healthcare spending over time.
 
 ## Analysis
 
@@ -23,7 +23,7 @@ Historical Bitcoin price data retrieved from [historical BTC price link](https:/
 
 The World Bank Commodities Price list `pink sheet` was obtained from [CMO-Historical-Data-Annual.xlsx](https://thedocs.worldbank.org/en/doc/18675f1d1639c7a34d463f59263ba0a2-0050012025/related/CMO-Historical-Data-Annual.xlsx).
 
-The data were then cleaned, preprocessed and stored inside SQLite database.
+The data were then cleaned, pre-processed and stored inside SQLite database.
 
 Each annual amount spent by category was divided by the year's average gold and Bitcoin prices.
 
@@ -31,7 +31,7 @@ Each annual amount spent by category was divided by the year's average gold and 
 
 ### 1. Reducing Economical Performance
 
-Globally, the world's economic engine has been slowing down over the last decade; growth has flatlined in most regions of the world.
+Globally, the world's economic engine has been slowing down over the last decade; growth has flat-lined in most regions of the world.
 
 ![GDP-gold-BTC-govt_spending-trends](./reports/figures/GDP-gold-BTC-govt_spending-trends.png)
 
@@ -47,7 +47,7 @@ The current high standard of care enjoyed in the the First World countries of Eu
 
 ![oop-n-domestic-pvt-health-spending](./reports/figures/oop-n-domestic-pvt-health-spending.png)
 
-## Recommendation(s) ± ROI projections
+## Recommendation(s)
 
 ### 1. Long-lasting Purchases
 
@@ -190,5 +190,3 @@ Dashboard can be accessed at [Tableau Dashboard](https://public.tableau.com/view
         └── visualise.py
 
 ```
-
-
