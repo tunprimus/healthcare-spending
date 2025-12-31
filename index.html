@@ -1,183 +1,749 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<!-- <html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang> -->
+<html lang="en-GB" dir="ltr"></html>
 <head>
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>README</title>
+  <title>Global Health Expenditure in US Dollars, Gold and Bitcoin</title>
   <style>
-html {
-color: #1a1a1a;
-background-color: #fdfdfd;
-}
-body {
-margin: 0 auto;
-max-width: 36em;
-padding-left: 50px;
-padding-right: 50px;
-padding-top: 50px;
-padding-bottom: 50px;
-hyphens: auto;
-overflow-wrap: break-word;
-text-rendering: optimizeLegibility;
-font-kerning: normal;
-}
-@media (max-width: 600px) {
-body {
-font-size: 0.9em;
-padding: 12px;
-}
-h1 {
-font-size: 1.8em;
-}
-}
-@media print {
-html {
-background-color: white;
-}
-body {
-background-color: transparent;
-color: black;
-font-size: 12pt;
-}
-p, h2, h3 {
-orphans: 3;
-widows: 3;
-}
-h2, h3, h4 {
-page-break-after: avoid;
-}
-}
-p {
-margin: 1em 0;
-}
-a {
-color: #1a1a1a;
-}
-a:visited {
-color: #1a1a1a;
-}
-img {
-max-width: 100%;
-}
-svg {
-height: auto;
-max-width: 100%;
-}
-h1, h2, h3, h4, h5, h6 {
-margin-top: 1.4em;
-}
-h5, h6 {
-font-size: 1em;
-font-style: italic;
-}
-h6 {
-font-weight: normal;
-}
-ol, ul {
-padding-left: 1.7em;
-margin-top: 1em;
-}
-li > ol, li > ul {
-margin-top: 0;
-}
-blockquote {
-margin: 1em 0 1em 1.7em;
-padding-left: 1em;
-border-left: 2px solid #e6e6e6;
-color: #606060;
-}
-code {
-font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
-font-size: 85%;
-margin: 0;
-hyphens: manual;
-}
-pre {
-margin: 1em 0;
-overflow: auto;
-}
-pre code {
-padding: 0;
-overflow: visible;
-overflow-wrap: normal;
-}
-.sourceCode {
-background-color: transparent;
-overflow: visible;
-}
-hr {
-border: none;
-border-top: 1px solid #1a1a1a;
-height: 1px;
-margin: 1em 0;
-}
-table {
-margin: 1em 0;
-border-collapse: collapse;
-width: 100%;
-overflow-x: auto;
-display: block;
-font-variant-numeric: lining-nums tabular-nums;
-}
-table caption {
-margin-bottom: 0.75em;
-}
-tbody {
-margin-top: 0.5em;
-border-top: 1px solid #1a1a1a;
-border-bottom: 1px solid #1a1a1a;
-}
-th {
-border-top: 1px solid #1a1a1a;
-padding: 0.25em 0.5em 0.25em 0.5em;
-}
-td {
-padding: 0.125em 0.5em 0.25em 0.5em;
-}
-header {
-margin-bottom: 4em;
-text-align: center;
-}
-#TOC li {
-list-style: none;
-}
-#TOC ul {
-padding-left: 1.3em;
-}
-#TOC > ul {
-padding-left: 0;
-}
-#TOC a:not(:hover) {
-text-decoration: none;
-}
-code{white-space: pre-wrap;}
-span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
-div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 
-ul.task-list[class]{list-style: none;}
-ul.task-list li input[type="checkbox"] {
-font-size: inherit;
-width: 0.8em;
-margin: 0 0.8em 0.2em -1.6em;
-vertical-align: middle;
-}
-</style>
+		/**
+		* Generic Styling
+		*/
+
+		/* -------------- */
+		/* Root variables */
+		/* -------------- */
+		:root {
+			--agate-grey: #AFB1A9;
+			--agate-grey: rgb(175, 177, 169);
+			--agate-grey: hsl(75, 5%, 68%);
+			--dual-theme-grey: #777777;
+			--dual-theme-grey: rgb(120, 120, 120);
+			--dual-theme-grey: hsl(0, 0%, 47%);
+			--phthalo-blue: #0C0040;
+			--phthalo-blue: rgb(12, 0, 66);
+			--phthalo-blue: hsl(251, 100%, 13%);
+
+			--background-colour: #FCFCFC;
+			--background-colour: rgb(252, 252, 252);
+			--background-colour: hsl(0, 0%, 99%);
+
+			--slide-direction-colour: #909090;
+			--slide-direction-colour: rgb(144, 144, 144);
+			--slide-direction-colour: hsl(0, 0%, 56%);
+
+			--project-blue: #00008B;
+			--project-blue: hsl(240, 100%, 27%);
+			--project-blue--hover: #CDE2EA;
+			--project-blue--hover: hsl(195, 40%, 86%);
+			--project-blue--outline1: #B1DAE7;
+			--project-blue--outline1: hsl(195, 53%, 80%);
+			--project-blue--outline2: #C4E3ED;
+			--project-blue--outline2: hsl(195, 53%, 85%);
+
+			--responsive-space--XXXS: calc(0.5px + 0.5625vw);
+			--responsive-space--XXS: calc(1px + 0.5625vw);
+			--responsive-space--XS: calc(2px + 1.5625vw);
+			--responsive-space: calc(8px + 1.5625vw);
+			--responsive-space--M: calc(16px + 1.5625vw);
+
+			-moz-tab-size: 4 !important;
+			tab-size: 4 !important;
+			color-scheme: light dark;
+		}
+
+		/* -------------------------------------- */
+		/*              RESETS                    */
+		/* -------------------------------------- */
+		*,
+		*::before,
+		*::after {
+			-webkit-box-sizing: border-box;
+			-moz-box-sizing: border-box;
+			box-sizing: border-box;
+			background-repeat: no-repeat;
+			min-width: 0;
+			max-width: 100%;
+			overflow-x: hidden;
+			position: relative;
+		}
+
+		*::before,
+		*::after {
+			vertical-align: inherit;
+		}
+
+		.hidden,
+		[hidden] {
+			display: none !important;
+		}
+
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6 {
+			text-wrap: balance;
+			overflow-wrap: break-word;
+			word-wrap: break-word;
+			-webkit-hyphens: auto;
+			hyphens: auto;
+		}
+
+		p {
+			max-width: 65ch;
+			text-wrap: pretty;
+			overflow-wrap: break-word;
+			word-wrap: break-word;
+			-webkit-hyphens: auto;
+			hyphens: auto;
+		}
+
+		h1:not([class]),
+		h2:not([class]),
+		h3:not([class]),
+		h4:not([class]),
+		h5:not([class]),
+		h6:not([class]) {
+			margin-top: 0.75em;
+			margin-bottom: 0.75em;
+			margin-block: 0.75em;
+			line-height: 1.25;
+			text-wrap: balance;
+			letter-spacing: -0.05ch;
+		}
+
+		/* HTML5 blocks - needed in older browsers */
+		article,
+		aside,
+		details,
+		figcaption,
+		figure,
+		footer,
+		header,
+		hgroup,
+		main,
+		nav,
+		section {
+			display: block;
+		}
+
+		li {
+			overflow-wrap: break-word;
+			-webkit-hyphens: auto;
+			hyphens: auto;
+			font-weight: 400;
+		}
+
+		a,
+		button,
+		input,
+		select,
+		textarea,
+		label,
+		summary {
+			touch-action: manipulation;
+		}
+
+		/**
+		 * @workaround Remove focus from tabindex="-1" elements which are only script focusable
+		 * @link https://code.google.com/p/chromium/issues/detail?id=37721
+		 */
+		[tabindex="-1"]:focus {
+			outline: none;
+		}
+
+		/**
+		 * Make underline position and width constant regardless of text size and weight.
+				(0.0625rem = 1px underline for 16px root font size)
+		 * @link https://danburzo.ro/snippets/css-reset/
+		*/
+		a {
+			text-underline-offset: 0.15em;
+			text-decoration-thickness: max(1px, 0.0625rem);
+		}
+
+		a,
+		a:link,
+		a:visited,
+		a:focus,
+		a:hover,
+		a:active {
+			background-color: transparent;
+			word-wrap: break-word;
+		}
+
+		a:not([class]) {
+			text-decoration-skip-ink: auto;
+		}
+
+		audio,
+		img,
+		picture,
+		video,
+		iframe,
+		canvas,
+		object,
+		embed,
+		svg  {
+			display: block;
+			max-width: 100%;
+			max-inline-size: 100%;
+			height: auto;
+			border-style: none;
+		}
+
+		img {
+			width: auto\9;
+			width: inherit; /* This makes auto-resizing with max-width 100% and height auto work in IE8 */
+			max-height: 100%;
+			max-width: 100%;
+			max-inline-size: 100%;
+			position: relative;
+		}
+
+		/**
+		 * Make failed images have a fallback message
+		 * @link https://codepen.io/t_afif/pen/QwbLwEb
+		*/
+		img::after {
+			content: "We failed to load the image of \A'"attr(alt) "'\A 😞"/ " ";
+			position: absolute;
+			inset: 0;
+			display: grid;
+			align-items: center;
+			justify-items: center;
+			place-items: center;
+			text-align: center;
+			background-color: #EEEEEE;
+			border: 0.125rem dashed;
+			font: bold 1.6em/1.5 system-ui;
+			color: #E80E0D;
+			white-space: pre-wrap;
+		}
+
+		audio:not([controls]) {
+			display: none;
+		}
+
+		svg {
+			fill: currentColor;
+			overflow: hidden;
+		}
+
+		fieldset {
+			margin: 0;
+			padding: 0;
+			border: 0;
+		}
+
+		button,
+		input,
+		optgroup,
+		select,
+		textarea {
+			font: inherit;
+			font-size: 100%;
+			letter-spacing: inherit;
+			word-spacing: inherit;
+			vertical-align: middle;
+			color: currentColor;
+		}
+
+		input,
+		textarea {
+			-o-user-select: auto;
+			-ms-user-select: auto;
+			-moz-user-select: auto;
+			-webkit-user-select: auto;
+			user-select: auto;
+		}
+
+		button,
+		select {
+			text-transform: none;
+		}
+
+		button,
+		[type="button"],
+		[type="reset"],
+		[type="submit"] {
+			-moz-appearance: button;
+			-webkit-appearance: button;
+			appearance: button;
+			cursor: pointer;
+		}
+
+		button:disabled,
+		[type="button"]:disabled,
+		[type="reset"]:disabled,
+		[type="submit"]:disabled {
+			cursor: default;
+		}
+
+		input:focus,
+		button:focus,
+		textarea:focus,
+		select:focus {
+			outline: none;
+		}
+
+		input[type="button"] {
+			cursor: pointer;
+		}
+
+		[type="button"],
+		[type="reset"],
+		[type="submit"],
+		[type="image"],
+		[type="checkbox"],
+		[type="radio"] {
+			cursor: pointer;
+		}
+
+		input[type="text"],
+		input[type="number"],
+		select,
+		textarea {
+			font-size: 16px;
+		}
+
+		[type="number"] {
+			-moz-appearance: textfield;
+			appearance: textfield;
+		}
+
+		/**
+		* What is Cross-Browser Compatibility? How to Build Websites that Work Everywhere
+		* @link https://www.freecodecamp.org/news/what-is-cross-browser-compatibility/
+		*/
+		::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+			color: #909090;
+			opacity: 1; /* Firefox */
+		}
+
+		input.studentid:-ms-input-placeholder { /* Microsoft Edge */
+			color: #909090;
+		}
+
+		button {
+			border: transparent;
+			border-radius: 0.8rem;
+			font-family: inherit;
+			color: inherit;
+			background-color: transparent;
+			cursor: pointer;
+		}
+
+		button[disabled] {
+			background-color: inherit;
+			background-color: var(--dual-theme-grey, #777777);
+			opacity: 0.5;
+			cursor: not-allowed;
+			pointer-events: none;
+		}
+
+		small {
+			font-size: 80%;
+		}
+
+		sup,
+		sub {
+			font-size: 75%;
+			line-height: 0;
+			position: relative;
+			vertical-align: baseline;
+		}
+
+		sub {
+			bottom: -0.25em;
+		}
+
+		sup {
+			top: -0.5em;
+		}
+
+		table {
+			border-color: inherit;
+			border-collapse: collapse;
+			text-indent: 0;
+			max-width: 100%;
+			margin-bottom: var(--responsive-space--M);
+		}
+
+		caption {
+			text-align: left;
+		}
+
+		th,
+		td {
+			text-align: start;
+			vertical-align: top;
+		}
+
+		th {
+			font-weight: bold;
+		}
+
+		textarea {
+			resize: vertical;
+			white-space: revert;
+		}
+
+		textarea:not([rows]) {
+			min-height: 10rem;
+		}
+
+		details {
+			display: block;
+		}
+
+		details summary {
+			cursor: pointer;
+		}
+
+		summary {
+			display: list-item;
+		}
+
+		hr {
+			display: block;
+			box-sizing: content-box;
+			height: 0;
+			overflow: visible;
+			border-top-width: 0.0625rem;
+			margin: 0;
+			clear: both;
+			color: inherit;
+		}
+
+		code {
+			word-wrap: break-word;
+		}
+
+		pre {
+			font-family: monospace;
+			font-size: inherit;
+			display: block;
+			overflow: auto;
+			tab-size: 4;
+			white-space: pre-wrap;
+			word-break: break-all;
+		}
+
+		code,
+		kbd,
+		samp {
+			font-family: monospace;
+			font-size: inherit;
+		}
+
+		progress {
+			vertical-align: baseline;
+		}
+
+		:-moz-focusring {
+			outline: auto;
+		}
+
+		select:disabled {
+			opacity: inherit;
+		}
+
+		[contenteditable]:focus {
+			outline: auto;
+		}
+
+		/* For Chrome, Firefox, and Edge */
+		.customised-scrollbar {
+			-webkit-scrollbar: thin;
+			scrollbar-width: thin;
+			-webkit-scrollbar-color: #C0C0C0 #F0F0F0;
+			scrollbar-color: #C0C0C0 #F0F0F0;
+		}
+
+		/* For Safari */
+		.mostly-customised-scrollbar::-webkit-scrollbar {
+			width: 5px;
+			height: 8px;
+			background-color: #AAAAAA; /* or add it to the track */
+		}
+
+		::-webkit-inner-spin-button,
+		::-webkit-outer-spin-button {
+			height: auto;
+		}
+
+		[type="search"] {
+			-moz-appearance: textfield;
+			-webkit-appearance: textfield;
+			appearance: textfield;
+			outline-offset: -2px;
+		}
+
+		::-webkit-search-decoration {
+			-webkit-appearance: none;
+		}
+
+		::-webkit-file-upload-button {
+			-webkit-appearance: button;
+			font: inherit;
+		}
+
+		:is(a, button, input, textarea, summary) {
+			--outline-size: max(2px, 0.08em);
+			--outline-style: solid;
+			--outline-colour: currentColor;
+		}
+
+		:is(a, button, input, textarea, summary):focus {
+			outline: var(--outline-size) var(--outline-style) var(--outline-colour);
+			outline-offset: var(--outline-offset, var(--outline-size));
+		}
+
+		:is(a, button, input, textarea, summary):focus-visible {
+			outline: var(--outline-size) var(--outline-style) var(--outline-colour);
+			outline-offset: var(--outline-offset, var(--outline-size));
+		}
+
+		:is(a, button, input, textarea, summary):focus:not(:focus-visible) {
+			outline: none;
+		}
+
+		:target {
+			scroll-margin-block: 5ex;
+		}
+
+		/* For frameworks */
+		#root,
+		#__next {
+			isolation: isolate;
+		}
+
+		/*-- End of Resets --*/
+
+		h1 {
+			font-size: 1.8em;
+		}
+		@media print {
+		html {
+			background-color: white;
+		}
+		body {
+			background-color: transparent;
+			color: black;
+			font-size: 12pt;
+		}
+		p, h2, h3 {
+			orphans: 3;
+			widows: 3;
+		}
+		h2, h3, h4 {
+			page-break-after: avoid;
+		}
+		}
+		p {
+			margin: 1em 0;
+		}
+		img {
+			max-width: 100%;
+		}
+		svg {
+			height: auto;
+			max-width: 100%;
+		}
+		h1, h2, h3, h4, h5, h6 {
+			margin-top: 1.4em;
+		}
+		h5, h6 {
+			font-size: 1em;
+			font-style: italic;
+		}
+		h6 {
+			font-weight: normal;
+		}
+		ol, ul {
+			padding-left: 1.7em;
+			margin-top: 1em;
+		}
+		li > ol, li > ul {
+			margin-top: 0;
+		}
+		blockquote {
+			margin: 1em 0 1em 1.7em;
+			padding-left: 1em;
+			border-left: 2px solid #E6E6E6;
+			color: #606060;
+		}
+		code {
+			font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+			font-size: 85%;
+			margin: 0;
+			hyphens: manual;
+		}
+		pre {
+			margin: 1em 0;
+			overflow: auto;
+		}
+		pre code {
+			padding: 0;
+			overflow: visible;
+			overflow-wrap: normal;
+		}
+		.sourceCode {
+			background-color: transparent;
+			overflow: visible;
+		}
+		hr {
+			border: none;
+			border-top: 1px solid #1a1a1a;
+			height: 1px;
+			margin: 1em 0;
+		}
+		table {
+			margin: 1em 0;
+			border-collapse: collapse;
+			width: 100%;
+			overflow-x: auto;
+			display: block;
+			font-variant-numeric: lining-nums tabular-nums;
+		}
+		table caption {
+			margin-bottom: 0.75em;
+		}
+		tbody {
+			margin-top: 0.5em;
+			border-top: 1px solid #1a1a1a;
+			border-bottom: 1px solid #1a1a1a;
+		}
+		th {
+			border-top: 1px solid #1a1a1a;
+			padding: 0.25em 0.5em 0.25em 0.5em;
+		}
+		td {
+			padding: 0.125em 0.5em 0.25em 0.5em;
+		}
+		header {
+			margin-bottom: 4em;
+			text-align: center;
+		}
+		#TOC li {
+			list-style: none;
+		}
+		#TOC ul {
+			padding-left: 1.3em;
+		}
+		#TOC > ul {
+			padding-left: 0;
+		}
+		#TOC a:not(:hover) {
+			text-decoration: none;
+		}
+		code{white-space: pre-wrap;}
+		span.smallcaps{font-variant: small-caps;}
+		div.columns{display: flex; gap: min(4vw, 1.5em);}
+		div.column{flex: auto; overflow-x: auto;}
+		div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+		ul.task-list[class]{list-style: none;}
+		ul.task-list li input[type="checkbox"] {
+			font-size: inherit;
+			width: 0.8em;
+			margin: 0 0.8em 0.2em -1.6em;
+			vertical-align: middle;
+		}
+
+		html {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		@supports (display: grid) {
+			html {
+				display: grid;
+				justify-content: center;
+				align-content: center;
+				place-content: center;
+			}
+		}
+
+		.body {
+			min-height: 100vh;
+			max-width: 60rem;
+			/* padding-top: 10vh; */
+			background-color: var(--background-colour);
+			font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+			line-height: calc(1.618rem - (1.618 - 1.3) * ((100vw - 21rem) / (35 - 21)));
+			line-height: calc(3px + 2.5ex + 3px);
+			-webkit-font-smoothing: antialiased;
+		}
+
+		h1,
+		h2,
+		h3 {
+			color: var(--project-blue, #7EC4F7);
+			font-weight: bold;
+		}
+
+		h4 {
+			color: var(--phthalo-blue, #00008B);
+		}
+
+		.tree {
+			background-color: #FFFFFF;
+			border: var(--dual-theme-grey) 0.01rem solid;
+			border-radius: 0.75rem;
+		}
+	</style>
 </head>
-<body>
+<body class="body">
 <section id="global-health-expenditure-in-us-dollars-gold-and-bitcoin" class="level2">
 <h2>Global Health Expenditure in US Dollars, Gold and Bitcoin</h2>
-<div id="viz1767184644686" class="tableauPlaceholder" style="position: relative">
-<noscript>
-<a href="#"><img role="img" aria-label="Dashboard-GDP_Gold_BTC_Govt_Spending_Trend " alt="Dashboard-GDP_Gold_BTC_Govt_Spending_Trend " src="https://public.tableau.com/static/images/Gl/Global-Health-Expenditure-in-USD-Gold-BTC/Dashboard1/1_rss.png" style="border: none" /></a>
-</noscript>
-<object class="tableauViz" style="display:none;">
-<param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F"></param> <param name="embed_code_version" value="3"></param> <param name="site_root" value></param><param name="name" value="Global-Health-Expenditure-in-USD-Gold-BTC/Dashboard1"></param><param name="tabs" value="no"></param><param name="toolbar" value="yes"></param><param name="static_image" value="https://public.tableau.com/static/images/Gl/Global-Health-Expenditure-in-USD-Gold-BTC/Dashboard1/1.png"></param> <param name="animate_transition" value="yes"></param><param name="display_static_image" value="yes"></param><param name="display_spinner" value="yes"></param><param name="display_overlay" value="yes"></param><param name="display_count" value="yes"></param><param name="language" value="en-GB"></param>
-</object>
-</div>
-<pre><code>            &lt;script type=&#39;text/javascript&#39;&gt;                    var divElement = document.getElementById(&#39;viz1767184644686&#39;);                    var vizElement = divElement.getElementsByTagName(&#39;object&#39;)[0];                    if ( divElement.offsetWidth &gt; 800 ) { vizElement.style.width=&#39;1000px&#39;;vizElement.style.height=&#39;827px&#39;;} else if ( divElement.offsetWidth &gt; 500 ) { vizElement.style.width=&#39;1000px&#39;;vizElement.style.height=&#39;827px&#39;;} else { vizElement.style.width=&#39;100%&#39;;vizElement.style.height=&#39;927px&#39;;}                     var scriptElement = document.createElement(&#39;script&#39;);                    scriptElement.src = &#39;https://public.tableau.com/javascripts/api/viz_v1.js&#39;;                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                &lt;/script&gt;</code></pre>
+
+<section>
+	<div class='tableauPlaceholder' id='viz1767213239324' style='position: relative'>
+		<noscript>
+			<a href='#'>
+				<img alt='Dashboard-GDP_Gold_BTC_Govt_Spending_Trend' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Gl&#47;Global-Health-Expenditure-in-USD-Gold-BTC&#47;Dashboard1&#47;1_rss.png' style='border: none' />
+			</a>
+		</noscript>
+		<object class='tableauViz'  style='display:none;'>
+			<param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+			<param name='embed_code_version' value='3' />
+			<param name='site_root' value='' />
+			<param name='name' value='Global-Health-Expenditure-in-USD-Gold-BTC&#47;Dashboard1' />
+			<param name='tabs' value='no' />
+			<param name='toolbar' value='yes' />
+			<param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Gl&#47;Global-Health-Expenditure-in-USD-Gold-BTC&#47;Dashboard1&#47;1.png' />
+			<param name='animate_transition' value='yes' />
+			<param name='display_static_image' value='yes' />
+			<param name='display_spinner' value='yes' />
+			<param name='display_overlay' value='yes' />
+			<param name='display_count' value='yes' />
+			<param name='language' value='en-GB' />
+		</object>
+	</div>
+	<script type='text/javascript'>
+		var divElement = document.getElementById('viz1767213239324');
+		var vizElement = divElement.getElementsByTagName('object')[0];
+		if ( divElement.offsetWidth > 800 ) {
+			vizElement.style.width='1000px';
+			vizElement.style.height='827px';
+		} else if ( divElement.offsetWidth > 500 ) {
+			vizElement.style.width='1000px';
+			vizElement.style.height='827px';
+		} else {
+			vizElement.style.width='100%';
+			vizElement.style.height='927px';
+		}
+		var scriptElement = document.createElement('script');
+		scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+		vizElement.parentNode.insertBefore(scriptElement, vizElement);
+	</script>
+</section>
 <section id="problem" class="level3">
 <h3>Problem</h3>
 <p>While increasing amount of funds is being spent on healthcare, health facilities executives face increased difficulties in purchasing medical goods and services. This is also associated with worsening health outcomes over the last decade.</p>
