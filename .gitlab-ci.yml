@@ -1,26 +1,24 @@
-image: registry.gitlab.com/pages/hugo:latest
-
-stages:
-  - build
-  - deploy
+image: python:3.8-buster
 
 before_script:
-  - apt-get update && apt-get install -y curl
-  - curl -s https://raw.githubusercontent.com/gohugoio/hugo/master/docs/content/en/hugo/getting-started/installing.md | bash
+  - pip install -r requirements.txt
 
-build_site:
-  stage: build
+test:
+  stage: test
   script:
-    - hugo -D
+  - mkdocs build --strict --verbose --site-dir test
   artifacts:
     paths:
-      - public
-    expire_in: 1 week
+    - test
+  rules:
+    - if: $CI_COMMIT_REF_NAME != $CI_DEFAULT_BRANCH
 
 pages:
   stage: deploy
   script:
-    - mv public .public
+  - mkdocs build --strict --verbose
   artifacts:
     paths:
-      - .public
+    - public
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
