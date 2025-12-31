@@ -1,0 +1,9 @@
+python3
+sqlite3
+pandas
+numpy
+seaborn
+matplotlib
+ydata_profiling
+pygwalker
+statsmodels

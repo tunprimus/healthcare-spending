@@ -1,0 +1,95 @@
+.
+├── business_problems_R_n_D
+│   ├── business-problems.md
+│   └── data-documentation.md
+├── data
+│   ├── 00-raw
+│   │   ├── btc-usd-max.xls
+│   │   ├── CMO-Historical-Data-Annual-orig.xlsx
+│   │   ├── CMO-Historical-Data-Annual.xlsx
+│   │   ├── GHED-data.xlsx
+│   │   └── gold_price_data.csv
+│   ├── 01-interim
+│   │   ├── abridged_healthcare_spending_data.xlsx
+│   │   ├── abridged_healthcare_spending_metadata.xlsx
+│   │   ├── bitcoin_price_data.xlsx
+│   │   ├── ghed-in-gold-btc.parquet
+│   │   ├── ghed-in-gold-btc.xlsx
+│   │   ├── ghed-with-gold-btc.parquet
+│   │   ├── gold_price_data.xlsx
+│   │   ├── healthcare_spending_data.xlsx
+│   │   ├── world_bank_commodity_prices_data.xlsx
+│   │   ├── yearly_bitcoin_price_data.parquet
+│   │   └── yearly_gold_price_data.parquet
+│   ├── 02-retraining
+│   ├── 03-final
+│   ├── database
+│   │   ├── data_storage.duckdb
+│   │   └── data_storage.sqlite
+│   ├── external
+│   └── README.md
+├── Data-Science-Workflow.html
+├── Data-Science-Workflow.pdf
+├── Data-Science-Workflow.png
+├── Data-Science-Workflow.svg
+├── Global-Health-Expenditure-in-USD-Gold-BTC_v2024.1.twbx
+├── LICENCE
+├── Makefile
+├── models
+├── notebooks
+├── README.md
+├── references
+│   └── folder_structure.txt
+├── reports
+│   ├── figures
+│   │   ├── current-health-expenditure-per-capital.png
+│   │   ├── GDP-gold-BTC-govt_spending-trends.png
+│   │   └── oop-n-domestic-pvt-health-spending.png
+│   ├── Global-Health-Expenditure-in-USD-Gold-BTC.pdf
+│   └── Global-Health-Expenditure-in-USD-Gold-BTC.pptx
+├── requirements.txt
+├── setup.py
+└── src
+    ├── 01_get_data
+    │   ├── data_directories.py
+    │   ├── __init__.py
+    │   ├── make_dataset.py
+    ├── 02_data_processing
+    │   └── __init__.py
+    ├── 03_eda
+    │   ├── data_segmentation.py
+    │   ├── dependency_analysis.py
+    │   ├── distribution_analysis.py
+    │   └── __init__.py
+    ├── 04_comprehensive_analysis
+    │   ├── comprehensive_analyses.py
+    │   └── __init__.py
+    ├── config
+    │   ├── config.py
+    │   ├── __init__.py
+    ├── __init__.py
+    ├── test
+    │   └── __init__.py
+    ├── utils
+    │   ├── auto_pip_finder.py
+    │   ├── bivariate_stats.py
+    │   ├── convert_csv_to_sql_insert_statement.py
+    │   ├── display.py
+    │   ├── dynamic_import_spreadsheet_into_sqlite.py
+    │   ├── environment_variables.py
+    │   ├── get_db_connection.py
+    │   ├── hypothesis_analyses.py
+    │   ├── __init__.py
+    │   ├── plot_outliers.py
+    │   ├── sqlite_mgmt.py
+    │   ├── standardise_column_names.py
+    │   ├── statistical_analyses.py
+    │   ├── time_series_plotting.py
+    │   ├── time_transformers.py
+    │   ├── timing_function.py
+    │   └── univariate_stats.py
+    └── visualisation
+        ├── __init__.py
+        ├── plot_settings.py
+        └── visualise.py
+
